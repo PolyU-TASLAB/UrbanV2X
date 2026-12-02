@@ -29,8 +29,8 @@
     const tail = document.createElement('canvas');
     const tailContext = tail.getContext('2d');
     const frames = data.frames;
-    const start = Math.min(225, frames.length - 1), end = frames.length - 1;
-    const origin = [114.21355, 22.42474];
+    const start = Math.min(data.playbackStart ?? 225, frames.length - 1), end = frames.length - 1;
+    const origin = map.origin ?? [114.21355, 22.42474];
     const enu = (p, z = 0) => [(p[0] - origin[0]) * 102900, (p[1] - origin[1]) * 111320, z];
     const points = frames.map(frame => enu(frame.position, 2));
     const anchors = (data.anchors || [data.anchor]).map(anchor => ({
@@ -52,7 +52,7 @@
     const slider = document.querySelector('#timeline');
     const playButton = document.querySelector('#scene-play');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    let head = start, yaw = -.32, pitch = .63, zoom = 1;
+    let head = start, yaw = 0, pitch = .63, zoom = 1;
     let playing = !reducedMotion.matches, visible = false, mix = 1, previousTime = null;
     let pointer = null, width = 0, height = 0, dpr = 1;
     slider.min = start; slider.max = end; slider.disabled = false;
@@ -68,9 +68,12 @@
       target.fillStyle = '#091b29'; target.fillRect(0, 0, width, height);
       const scale = Math.min(width / 680, height / 490) * zoom;
       const project = p => {
-        const x = p[0] * Math.cos(yaw) - p[1] * Math.sin(yaw);
-        const y = p[0] * Math.sin(yaw) + p[1] * Math.cos(yaw);
-        return [width * .5 + x * scale, height * .73 + (y * Math.sin(pitch) - p[2] * Math.cos(pitch)) * scale, y * Math.cos(pitch) + p[2] * Math.sin(pitch)];
+        const x = p[0] * Math.cos(yaw) + p[1] * Math.sin(yaw);
+        const y = -p[0] * Math.sin(yaw) + p[1] * Math.cos(yaw);
+        // ENU north recedes into the scene; height rises and comes toward the viewer.
+        const screenY = -y * Math.sin(pitch) - p[2] * Math.cos(pitch);
+        const depth = y * Math.cos(pitch) - p[2] * Math.sin(pitch);
+        return [width * .5 + x * scale, height * .73 + screenY * scale, depth];
       };
       function line(path, color, thickness = 1, dash = []) {
         if (path.length < 2) return;
@@ -108,6 +111,18 @@
       const [x, y] = project(vehicle);
       target.shadowColor = '#44e1dd'; target.shadowBlur = 12; target.fillStyle = '#44e1dd';
       target.beginPath(); target.arc(x, y, 5, 0, 7); target.fill(); target.shadowBlur = 0;
+      const center = project([0, 0, 0]), north = project([0, 1, 0]);
+      const angle = Math.atan2(north[1] - center[1], north[0] - center[0]);
+      target.save();
+      target.translate(28, 38);
+      target.fillStyle = '#e4f3f6';
+      target.font = 'bold 12px sans-serif'; target.textAlign = 'center';
+      target.fillText('N', 0, -17);
+      target.rotate(angle);
+      target.beginPath();
+      target.moveTo(13, 0); target.lineTo(-7, -4); target.lineTo(-4, 0); target.lineTo(-7, 4);
+      target.closePath(); target.fill();
+      target.restore();
     }
     function render(position = head) {
       head = clamp(position, start, end);
@@ -138,7 +153,7 @@
     slider.oninput = () => { playing = false; mix = 1; updatePlayback(); render(Number(slider.value)); };
     function turn(deltaYaw, deltaPitch = 0) { yaw += deltaYaw; pitch = clamp(pitch + deltaPitch, .2, 1.15); render(); }
     function magnify(factor) { zoom = clamp(zoom * factor, .6, 2.5); render(); }
-    function reset() { yaw = -.32; pitch = .63; zoom = 1; render(); }
+    function reset() { yaw = 0; pitch = .63; zoom = 1; render(); }
     document.querySelector('#scene-left').onclick = () => turn(-.15);
     document.querySelector('#scene-right').onclick = () => turn(.15);
     document.querySelector('#scene-zoom-in').onclick = () => magnify(1.15);

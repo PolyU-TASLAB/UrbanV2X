@@ -27,7 +27,7 @@ def main():
         page.wait_for_function('!!window.positioningScene')
         page.evaluate('window.positioningScene.stop()')
         page.add_style_tag(content='#positioning-canvas{width:960px!important;height:600px!important}')
-        page.evaluate('(frame) => { window.positioningScene.setYaw(-.32); window.positioningScene.render(frame); }', FRAME)
+        page.evaluate('(frame) => { window.positioningScene.render(frame); }', FRAME)
         png = page.locator('#positioning-canvas').evaluate('(canvas) => canvas.toDataURL().split(",")[1]')
         browser.close()
     output = ROOT / 'assets/previews/positioning-card.webp'

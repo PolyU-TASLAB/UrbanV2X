@@ -13,7 +13,7 @@ PAGES = {
 }
 LINKS = [('Overview', 'index.html'), ('Sensors', 'sensors/'),
          ('Calibration', 'calibration/'), ('Download', 'download/')]
-VERSION = '20261111-theme'
+VERSION = '20261201-theme'
 THEME_INIT = '''  <script data-theme-init>
     (() => {
       let theme;
@@ -41,10 +41,10 @@ for name, active in PAGES.items():
       <nav class="site-navigation-links" id="site-navigation-menu" data-nav-menu aria-label="Main navigation">
 {chr(10).join(links)}
       </nav>
-      <button class="site-theme-toggle" type="button" data-theme-toggle aria-label="Switch to night mode" aria-pressed="false" title="Switch to night mode">
+      <button class="site-theme-toggle" type="button" data-theme-toggle aria-label="Day mode. Switch to night mode" title="Switch to night mode">
         <svg class="theme-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
         <svg class="theme-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
-        <span data-theme-label>Night</span>
+        <span data-theme-label>Day</span>
       </button>
       <button class="site-navigation-toggle" type="button" data-nav-toggle aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-navigation-menu"><span aria-hidden="true"></span></button>
     </div>
