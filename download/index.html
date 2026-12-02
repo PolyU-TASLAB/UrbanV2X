@@ -13,7 +13,7 @@
   <link rel="canonical" href="https://polyu-taslab.github.io/UrbanV2X/download/">
   <link rel="icon" href="../assets/img/taslab-icon.jpg">
   <link rel="stylesheet" href="../assets/css/main.css">
-  <link rel="stylesheet" href="../assets/css/download.css?v=20261111-multimodal">
+  <link rel="stylesheet" href="../assets/css/download.css?v=scene-inventory">
   <script data-theme-init>
     (() => {
       let theme;
@@ -24,8 +24,8 @@
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0b1822' : '#ffffff');
     })();
   </script>
-  <link rel="stylesheet" href="../assets/css/navigation.css?v=20261111-theme">
-  <link rel="stylesheet" href="../assets/css/theme.css?v=20261111-theme">
+  <link rel="stylesheet" href="../assets/css/navigation.css?v=20261201-theme">
+  <link rel="stylesheet" href="../assets/css/theme.css?v=20261201-theme">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -39,10 +39,10 @@
         <a href="../download/" aria-current="page">Download</a>
         <a href="https://polyu-taslab.github.io/" target="_blank" rel="noopener noreferrer">TAS Lab ↗</a>
       </nav>
-      <button class="site-theme-toggle" type="button" data-theme-toggle aria-label="Switch to night mode" aria-pressed="false" title="Switch to night mode">
+      <button class="site-theme-toggle" type="button" data-theme-toggle aria-label="Day mode. Switch to night mode" title="Switch to night mode">
         <svg class="theme-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
         <svg class="theme-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
-        <span data-theme-label>Night</span>
+        <span data-theme-label>Day</span>
       </button>
       <button class="site-navigation-toggle" type="button" data-nav-toggle aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-navigation-menu"><span aria-hidden="true"></span></button>
     </div>
@@ -51,19 +51,32 @@
   <main id="main-content">
     <section class="download-intro" aria-labelledby="page-title"><div class="container">
       <h1 id="page-title">Download</h1>
-      <div class="latest-release" id="latest-release">
+      <article class="latest-release" id="latest-release" aria-labelledby="hkstp-title">
         <div class="release-copy">
-          <p class="eyebrow">Latest dataset · Partial release</p>
-          <h2>UrbanV2X on Hugging Face <span class="release-new">NEW</span></h2>
-          <a class="button button-primary" href="https://huggingface.co/datasets/polyutaslab/UrbanV2X" target="_blank" rel="noopener noreferrer">Open on Hugging Face ↗</a>
+          <p class="eyebrow">Hugging Face · Available</p>
+          <h2 id="hkstp-title">Hong Kong Science Park <span class="site-code">(HKSTP)</span></h2>
+          <p>Seven surround cameras, onboard LiDAR, GNSS and UWB from the Science Park small loop.</p>
+          <a class="button button-primary" href="https://huggingface.co/datasets/polyutaslab/UrbanV2X/tree/main/hkstp_s_02" target="_blank" rel="noopener noreferrer">Open <code>hkstp_s_02</code> on Hugging Face ↗</a>
         </div>
         <figure class="release-preview">
-          <video data-download-preview muted loop playsinline preload="none" poster="../assets/previews/huggingface-multimodal.jpg" data-src="../assets/previews/huggingface-multimodal.mp4" width="800" height="544" aria-label="Combined preview of seven cameras, multi-LiDAR fusion, satellite observations, UWB ranges and ground truth"></video>
+          <video data-download-preview muted loop playsinline preload="none" poster="../assets/previews/huggingface-multimodal.jpg" data-src="../assets/previews/huggingface-multimodal.mp4" width="800" height="544" aria-label="HKSTP surround cameras, multi-LiDAR fusion, satellite observations, UWB and reference trajectory"></video>
         </figure>
-      </div>
+      </article>
+      <article class="latest-release" id="east-kowloon" aria-labelledby="east-kowloon-title">
+        <div class="release-copy">
+          <p class="eyebrow">Hugging Face · Preview</p>
+          <h2 id="east-kowloon-title">East Kowloon</h2>
+          <p>Seven surround cameras and fused HDL-32E and XT32 scans. The 3D street map shows the reference trajectory and satellite directions measured by the vehicle’s GNSS receiver.</p>
+          <p class="release-status">To Be Released</p>
+        </div>
+        <figure class="release-preview">
+          <video data-download-preview muted loop playsinline preload="none" poster="../assets/previews/east-kowloon-multimodal.jpg?v=fusion" data-src="../assets/previews/east-kowloon-multimodal.mp4?v=fusion" width="800" height="544" aria-label="East Kowloon surround cameras, two fused LiDAR scans and GNSS satellite observations above the local 3D OpenStreetMap scene"></video>
+        </figure>
+      </article>
 
-      <div class="release-structure" aria-labelledby="structure-title">
-        <div class="structure-heading"><h3 id="structure-title">Dataset structure</h3><div class="sequence-links"><a href="https://huggingface.co/datasets/polyutaslab/UrbanV2X/tree/main/hkstp_s_01" target="_blank" rel="noopener noreferrer">Small Loop · <code>hkstp_s_01</code> ↗</a> <a href="https://huggingface.co/datasets/polyutaslab/UrbanV2X/tree/main/hkstp_s_02" target="_blank" rel="noopener noreferrer">Small Loop 02 · <code>hkstp_s_02</code> ↗</a> <a href="https://huggingface.co/datasets/polyutaslab/UrbanV2X/tree/main/hkstp_l_01" target="_blank" rel="noopener noreferrer">Large Loop · <code>hkstp_l_01</code> ↗</a></div></div>
+      <details class="release-structure">
+        <summary>HKSTP Files on Hugging Face</summary>
+        <div class="structure-heading"><a href="https://huggingface.co/datasets/polyutaslab/UrbanV2X" target="_blank" rel="noopener noreferrer">Browse the dataset ↗</a><div class="sequence-links"><a href="https://huggingface.co/datasets/polyutaslab/UrbanV2X/tree/main/hkstp_s_01" target="_blank" rel="noopener noreferrer">Small Loop · <code>hkstp_s_01</code> ↗</a> <a href="https://huggingface.co/datasets/polyutaslab/UrbanV2X/tree/main/hkstp_s_02" target="_blank" rel="noopener noreferrer">Small Loop 02 · <code>hkstp_s_02</code> ↗</a> <a href="https://huggingface.co/datasets/polyutaslab/UrbanV2X/tree/main/hkstp_l_01" target="_blank" rel="noopener noreferrer">Large Loop · <code>hkstp_l_01</code> ↗</a></div></div>
         <p class="structure-note">Small Loop 01 and Large Loop use the following layout. Small Loop 01 also includes <code>camera/metadata.jsonl</code> for the image viewer.</p>
         <div class="structure-grid"><pre class="directory-tree" aria-label="Hugging Face sequence directory structure"><code>hkstp_s_01/ · hkstp_l_01/
 ├── camera/
@@ -92,33 +105,76 @@
         <dl class="structure-key">
           <dt>Camera</dt><dd><code>cam0</code>–<code>cam6</code> correspond to <code>image_0</code>–<code>image_6</code>. The front pair is <code>image_1</code> and <code>image_2</code>; <code>fisheye</code> is the sky-pointing camera.</dd>
           <dt>LiDAR</dt><dd><code>hdl32</code>: Velodyne HDL-32E<br><code>xt32</code>: Hesai XT32</dd>
-          <dt>GNSS &amp; roadside</dt><dd>Receiver messages and RINEX observations, with the RSI2 LiDAR recordings and roadside GNSS files in <code>roadside/</code>.</dd>
-          <dt>Motion &amp; positioning</dt><dd>IMU samples, UWB measurements and the original reference trajectory are provided as separate CSV files.</dd>
+          <dt>GNSS &amp; Roadside</dt><dd>Receiver messages and RINEX observations, with the RSI2 LiDAR recordings and roadside GNSS files in <code>roadside/</code>.</dd>
+          <dt>Motion &amp; Positioning</dt><dd>IMU samples, UWB measurements and the original reference trajectory are provided as separate CSV files.</dd>
           <dt>Calibration</dt><dd>Use the intrinsics and extrinsics supplied inside each sequence's <code>calib/</code> directory.</dd>
         </dl></div>
+      </details>
+      <details class="release-structure" id="east-kowloon-files">
+        <summary>East Kowloon Files on Hugging Face</summary>
+        <p class="structure-note">To Be Released</p>
+      </details>
+    </div></section>
+    <section class="bag-releases" id="rosbag-downloads" aria-labelledby="bags-title"><div class="container">
+      <div class="bag-section-heading">
+        <h2 id="bags-title">Vehicle and Roadside ROS Bags</h2>
+        <p>To Be Released for Both Sites</p>
       </div>
-      <p class="download-calibration"><a href="../calibration/#parameters">Camera intrinsics and sensor extrinsics <span aria-hidden="true">→</span></a></p>
+      <div class="grid-2 sequence-grid bag-inventory">
+        <article class="sequence-card">
+          <div class="sequence-title"><h3>HKSTP</h3></div>
+          <ul class="bag-routes">
+            <li><span>Small Loop <code>hkstp_s_02</code><small>2 vehicle and 2 roadside source bags</small></span><span>379 s</span></li>
+            <li><span>Large Loop <code>hkstp_l_02</code><small>3 vehicle and 6 roadside source bags</small></span><span>722 s</span></li>
+          </ul>
+          <dl class="bag-streams">
+            <dt>Main Vehicle Bags</dt><dd>Seven surround cameras and an upward fisheye, HDL-32E, XT32 and AT128P LiDAR, IMU, raw GNSS observations, UWB ranges and inter-vehicle V2X messages.</dd>
+            <dt>Companion Vehicle Bags</dt><dd>A camera, Livox LiDAR and IMU, GNSS, UWB and V2X transmit/receive logs.</dd>
+            <dt>Roadside LiDAR Bags</dt><dd>Two fixed Innovusion Jaguar sensors, <code>rsi2_a</code> and <code>rsi2_b</code>, each record their own <code>/iv_points</code> stream.</dd>
+            <dt>Accompanying Files</dt><dd>100 Hz GNSS/INS reference poses, CAN logs, and RINEX observations from the vehicle and roadside GNSS stations.</dd>
+          </dl>
+        </article>
+        <article class="sequence-card">
+          <div class="sequence-title"><h3>East Kowloon</h3></div>
+          <ul class="bag-routes">
+            <li><span>Small Loop <code>ek_s</code><small>4 vehicle bags · 13 roadside clips</small></span><span>961 s</span></li>
+            <li><span>Large Loop <code>ek_l</code><small>5 vehicle bags · 12 roadside clips</small></span><span>1,302 s</span></li>
+          </ul>
+          <dl class="bag-streams">
+            <dt>Vehicle Bags</dt><dd>Seven surround cameras and an upward fisheye, HDL-32E and XT32 LiDAR, IMU, raw GNSS observations, receiver positions and broadcast ephemerides.</dd>
+            <dt>Roadside LiDAR Bags</dt><dd>Six fixed sensors, <code>ekeo_1</code>–<code>ekeo_6</code>, record passing vehicles. Stations 3 and 5 record RoboSense M1 on <code>/rslidar_points</code>. The four Seyond Falcon Prime FP1 stations record <code>/iv_points</code>.</dd>
+            <dt>Accompanying Files</dt><dd>100 Hz GNSS/INS reference poses, CAN logs, and RINEX observations from the vehicle and the HKQT reference station.</dd>
+          </dl>
+        </article>
+      </div>
+      <p class="download-calibration"><a href="../calibration/#parameters">Camera Intrinsics and Sensor Extrinsics <span aria-hidden="true">→</span></a></p>
     </div></section>
     <section class="download-previous" id="earlier-release" aria-labelledby="earlier-title"><div class="container">
-      <h2 id="earlier-title">Original UrbanV2X downloads</h2>
+      <p class="eyebrow">HKSTP</p>
+      <h2 id="earlier-title">Original UrbanV2X Downloads</h2>
+      <div class="rosbag-links" aria-label="Vehicle ROS bag downloads">
+        <strong>Vehicle ROS Bags</strong>
+        <a href="https://www.dropbox.com/scl/fi/hggqlmo8eo4fs9z3xy09x/small_loop.bag?rlkey=9fx4s8bk38kyucpizn38gn1u0&amp;st=u3icmeqy&amp;dl=0" target="_blank" rel="noopener noreferrer">Small Loop · 34.92 GB ↗</a>
+        <a href="https://www.dropbox.com/scl/fi/crt2ac22o1vhhwk7h187h/large_loop.bag?rlkey=32lr5zos5fe8ejx2bsn45aqr4&amp;st=ka4vm3ph&amp;dl=0" target="_blank" rel="noopener noreferrer">Large Loop · 62.21 GB ↗</a>
+      </div>
 <div class="grid-2 sequence-grid">
 <article class="sequence-card">
   <div class="sequence-title"><h3>Small Loop</h3><span>309 s</span></div>
   <video data-download-preview data-src="../assets/previews/small-loop-loop.mp4" poster="../assets/previews/small-loop.jpg" muted loop playsinline preload="none" aria-label="Original Small Loop sequence preview"></video>
-  <div class="sequence-files"><p class="folder-link"><a href="https://www.dropbox.com/scl/fo/qqpa51htlyat43hdj0tv8/AEmZUkgUK-A4VjaatAHl1Aw?rlkey=3v44oqcbau74xhu714l6ngfcn&amp;st=w1eqmoen&amp;dl=0" target="_blank" rel="noopener noreferrer">Open Small Loop folder ↗</a></p><ul><li><span class="file-label">Vehicle ROS bag</span><div><a href="https://www.dropbox.com/scl/fi/hggqlmo8eo4fs9z3xy09x/small_loop.bag?rlkey=9fx4s8bk38kyucpizn38gn1u0&amp;st=u3icmeqy&amp;dl=0" target="_blank" rel="noopener noreferrer">small_loop.bag</a><span class="file-size">34.92 GB</span></div></li><li><span class="file-label">Ground truth · TUM</span><div><a href="https://www.dropbox.com/scl/fi/rnpwjmq1a15oly8pbekge/gt_small_loop.txt?rlkey=ux3ja0noo5q78bdq0nexwil74&amp;st=kfwwkq9a&amp;dl=0" target="_blank" rel="noopener noreferrer">gt_small_loop.txt</a><span class="file-size">30.04 MB</span></div></li><li><span class="file-label">Roadside LiDAR · RSI2</span><div><a href="https://www.dropbox.com/scl/fi/h22xy3slvmj4ojfp9ge6x/small_loop-RSI2_LiDAR.bag?rlkey=vede9n7n6z1vrsyog3gwacgvj&amp;st=wy1tcx4k&amp;dl=0" target="_blank" rel="noopener noreferrer">small_loop-RSI2_LiDAR.bag</a><span class="file-size">12.04 GB</span></div></li><li><span class="file-label">Roadside GNSS · RSG0 / West</span><div><a href="https://www.dropbox.com/scl/fi/yktrc7rggslg76f9rvt0g/west_rsi_gnss_small_loop.obs?rlkey=pqs4fjmsta8oorj91my5ovbom&amp;st=7ji3hmd2&amp;dl=0" target="_blank" rel="noopener noreferrer">west_rsi_gnss_small_loop.obs</a></div></li><li><span class="file-label">Roadside GNSS · RSG3 / East High</span><div><a href="https://www.dropbox.com/scl/fi/frq5j1c61b0bzl1b2pixu/east_high_small_loop.obs?rlkey=83tvuk7ab8il53hsbqlh9sor9&amp;st=dv636ptm&amp;dl=0" target="_blank" rel="noopener noreferrer">east_high_small_loop.obs</a></div></li></ul></div>
+  <div class="sequence-files"><p class="folder-link"><a href="https://www.dropbox.com/scl/fo/qqpa51htlyat43hdj0tv8/AEmZUkgUK-A4VjaatAHl1Aw?rlkey=3v44oqcbau74xhu714l6ngfcn&amp;st=w1eqmoen&amp;dl=0" target="_blank" rel="noopener noreferrer">Open Small Loop folder ↗</a></p><ul><li><span class="file-label">Vehicle ROS Bag</span><div><a href="https://www.dropbox.com/scl/fi/hggqlmo8eo4fs9z3xy09x/small_loop.bag?rlkey=9fx4s8bk38kyucpizn38gn1u0&amp;st=u3icmeqy&amp;dl=0" target="_blank" rel="noopener noreferrer">small_loop.bag</a><span class="file-size">34.92 GB</span></div></li><li><span class="file-label">Ground Truth · TUM</span><div><a href="https://www.dropbox.com/scl/fi/rnpwjmq1a15oly8pbekge/gt_small_loop.txt?rlkey=ux3ja0noo5q78bdq0nexwil74&amp;st=kfwwkq9a&amp;dl=0" target="_blank" rel="noopener noreferrer">gt_small_loop.txt</a><span class="file-size">30.04 MB</span></div></li><li><span class="file-label">Roadside LiDAR · RSI2</span><div><a href="https://www.dropbox.com/scl/fi/h22xy3slvmj4ojfp9ge6x/small_loop-RSI2_LiDAR.bag?rlkey=vede9n7n6z1vrsyog3gwacgvj&amp;st=wy1tcx4k&amp;dl=0" target="_blank" rel="noopener noreferrer">small_loop-RSI2_LiDAR.bag</a><span class="file-size">12.04 GB</span></div></li><li><span class="file-label">Roadside GNSS · RSG0 / West</span><div><a href="https://www.dropbox.com/scl/fi/yktrc7rggslg76f9rvt0g/west_rsi_gnss_small_loop.obs?rlkey=pqs4fjmsta8oorj91my5ovbom&amp;st=7ji3hmd2&amp;dl=0" target="_blank" rel="noopener noreferrer">west_rsi_gnss_small_loop.obs</a></div></li><li><span class="file-label">Roadside GNSS · RSG3 / East High</span><div><a href="https://www.dropbox.com/scl/fi/frq5j1c61b0bzl1b2pixu/east_high_small_loop.obs?rlkey=83tvuk7ab8il53hsbqlh9sor9&amp;st=dv636ptm&amp;dl=0" target="_blank" rel="noopener noreferrer">east_high_small_loop.obs</a></div></li></ul></div>
 </article>
 <article class="sequence-card">
   <div class="sequence-title"><h3>Large Loop</h3><span>600 s</span></div>
   <video data-download-preview data-src="../assets/previews/large-loop-loop.mp4" poster="../assets/previews/large-loop.jpg" muted loop playsinline preload="none" aria-label="Original Large Loop sequence preview"></video>
-  <div class="sequence-files"><p class="folder-link"><a href="https://www.dropbox.com/scl/fo/brl5wic82lv865rb2bhnv/ACK8BRbCDTYjRJnkolscGZM?rlkey=yt2amhwtbblgtlpzwo617lysw&amp;st=svvxvrty&amp;dl=0" target="_blank" rel="noopener noreferrer">Open Large Loop folder ↗</a></p><ul><li><span class="file-label">Vehicle ROS bag</span><div><a href="https://www.dropbox.com/scl/fi/crt2ac22o1vhhwk7h187h/large_loop.bag?rlkey=32lr5zos5fe8ejx2bsn45aqr4&amp;st=ka4vm3ph&amp;dl=0" target="_blank" rel="noopener noreferrer">large_loop.bag</a><span class="file-size">62.21 GB</span></div></li><li><span class="file-label">Ground truth · TUM</span><div><a href="https://www.dropbox.com/scl/fi/hkhiflza8ndjyr9bfgyzt/gt_large_loop.txt?rlkey=dijxeu3lnnrsaj9vz1um1881x&amp;st=i1ls39yf&amp;dl=0" target="_blank" rel="noopener noreferrer">gt_large_loop.txt</a><span class="file-size">77.36 MB</span></div></li><li><span class="file-label">Roadside LiDAR · RSI2</span><div><a href="https://www.dropbox.com/scl/fi/sv4zlqa3cgea8zux1hnjx/large_loop-RSI2_LiDAR.bag?rlkey=hn88gm1in53izln1gk14evub4&amp;st=3g8h83q9&amp;dl=0" target="_blank" rel="noopener noreferrer">large_loop-RSI2_LiDAR.bag</a><span class="file-size">23.32 GB</span></div></li><li><span class="file-label">Roadside GNSS · RSG0 / West</span><div><a href="https://www.dropbox.com/scl/fi/6tao8jde71m4ykzghkbv3/west_rsi_gnss_large_loop.obs?rlkey=9io7e0aho2ww3mouv4g5j8ahh&amp;st=1tgn1tjr&amp;dl=0" target="_blank" rel="noopener noreferrer">west_rsi_gnss_large_loop.obs</a></div></li><li><span class="file-label">Roadside GNSS · RSG3 / East High</span><div><a href="https://www.dropbox.com/scl/fi/3pcec5n55joyn5fd767s0/east_high_large_loop.obs?rlkey=k29w96d43o55wdplkghndrymv&amp;st=98o52s6d&amp;dl=0" target="_blank" rel="noopener noreferrer">east_high_large_loop.obs</a></div></li></ul><p class="mirror-link"><a href="https://pan.baidu.com/s/1QCTQaGTv6CENsKLITDrIhQ?pwd=7bfj" target="_blank" rel="noopener noreferrer">Baidu Netdisk ↗</a> · Password: <code>7bfj</code></p></div>
+  <div class="sequence-files"><p class="folder-link"><a href="https://www.dropbox.com/scl/fo/brl5wic82lv865rb2bhnv/ACK8BRbCDTYjRJnkolscGZM?rlkey=yt2amhwtbblgtlpzwo617lysw&amp;st=svvxvrty&amp;dl=0" target="_blank" rel="noopener noreferrer">Open Large Loop folder ↗</a></p><ul><li><span class="file-label">Vehicle ROS Bag</span><div><a href="https://www.dropbox.com/scl/fi/crt2ac22o1vhhwk7h187h/large_loop.bag?rlkey=32lr5zos5fe8ejx2bsn45aqr4&amp;st=ka4vm3ph&amp;dl=0" target="_blank" rel="noopener noreferrer">large_loop.bag</a><span class="file-size">62.21 GB</span></div></li><li><span class="file-label">Ground Truth · TUM</span><div><a href="https://www.dropbox.com/scl/fi/hkhiflza8ndjyr9bfgyzt/gt_large_loop.txt?rlkey=dijxeu3lnnrsaj9vz1um1881x&amp;st=i1ls39yf&amp;dl=0" target="_blank" rel="noopener noreferrer">gt_large_loop.txt</a><span class="file-size">77.36 MB</span></div></li><li><span class="file-label">Roadside LiDAR · RSI2</span><div><a href="https://www.dropbox.com/scl/fi/sv4zlqa3cgea8zux1hnjx/large_loop-RSI2_LiDAR.bag?rlkey=hn88gm1in53izln1gk14evub4&amp;st=3g8h83q9&amp;dl=0" target="_blank" rel="noopener noreferrer">large_loop-RSI2_LiDAR.bag</a><span class="file-size">23.32 GB</span></div></li><li><span class="file-label">Roadside GNSS · RSG0 / West</span><div><a href="https://www.dropbox.com/scl/fi/6tao8jde71m4ykzghkbv3/west_rsi_gnss_large_loop.obs?rlkey=9io7e0aho2ww3mouv4g5j8ahh&amp;st=1tgn1tjr&amp;dl=0" target="_blank" rel="noopener noreferrer">west_rsi_gnss_large_loop.obs</a></div></li><li><span class="file-label">Roadside GNSS · RSG3 / East High</span><div><a href="https://www.dropbox.com/scl/fi/3pcec5n55joyn5fd767s0/east_high_large_loop.obs?rlkey=k29w96d43o55wdplkghndrymv&amp;st=98o52s6d&amp;dl=0" target="_blank" rel="noopener noreferrer">east_high_large_loop.obs</a></div></li></ul><p class="mirror-link"><a href="https://pan.baidu.com/s/1QCTQaGTv6CENsKLITDrIhQ?pwd=7bfj" target="_blank" rel="noopener noreferrer">Baidu Netdisk ↗</a> · Password: <code>7bfj</code></p></div>
 </article>
 </div>
-      <div class="roadside-locations"><h3>Roadside locations</h3><div class="table-wrap"><table><thead><tr><th scope="col">Station</th><th scope="col">Coordinates</th><th scope="col">Data</th></tr></thead><tbody>
+      <div class="roadside-locations"><h3>Roadside Locations</h3><div class="table-wrap"><table><thead><tr><th scope="col">Station</th><th scope="col">Coordinates</th><th scope="col">Data</th></tr></thead><tbody>
         <tr><th scope="row">RSI2 · LiDAR</th><td><code>22.424537955, 114.21353345</code></td><td>ROS bag</td></tr>
         <tr><th scope="row">RSG0 · HKSTP West</th><td><code>22.42516252, 114.21146463, 3.0557</code></td><td>RINEX 3.02 · PPP position</td></tr>
         <tr><th scope="row">RSG3 · HKSTP East High</th><td><code>22.42744535, 114.21107245, 11.2765</code></td><td>RINEX 3.02 · PPP position</td></tr>
       </tbody></table></div><p class="table-note">Coordinates from the original release: latitude, longitude, and height in metres where provided.</p></div>
-<details class="recording-format"><summary>ROS topics &amp; ground-truth format</summary><div class="table-wrap"><table><thead><tr><th scope="col">Topic</th><th scope="col">Message type</th><th scope="col">Sensor / output</th></tr></thead><tbody><tr><th scope="row"><code>/Target_Radar_1</code></th><td><code>sensor_msgs/PointCloud2</code></td><td>GPAL-Ares-R7861 4D radar point clouds</td></tr><tr><th scope="row"><code>/Target_Radar_1_extreme</code></th><td><code>sensor_msgs/PointCloud2</code></td><td>GPAL-Ares-R7861 extreme-mode point clouds</td></tr><tr><th scope="row"><code>/camera/image_color/compressed</code></th><td><code>sensor_msgs/CompressedImage</code></td><td>Sky-pointing camera</td></tr><tr><th scope="row"><code>/hikcamera/image_0/compressed</code></th><td><code>sensor_msgs/CompressedImage</code></td><td>Right-back</td></tr><tr><th scope="row"><code>/hikcamera/image_1/compressed</code></th><td><code>sensor_msgs/CompressedImage</code></td><td>Front-right</td></tr><tr><th scope="row"><code>/hikcamera/image_2/compressed</code></th><td><code>sensor_msgs/CompressedImage</code></td><td>Front-left</td></tr><tr><th scope="row"><code>/hikcamera/image_3/compressed</code></th><td><code>sensor_msgs/CompressedImage</code></td><td>Left-front</td></tr><tr><th scope="row"><code>/hikcamera/image_4/compressed</code></th><td><code>sensor_msgs/CompressedImage</code></td><td>Right-front</td></tr><tr><th scope="row"><code>/hikcamera/image_5/compressed</code></th><td><code>sensor_msgs/CompressedImage</code></td><td>Left-back</td></tr><tr><th scope="row"><code>/hikcamera/image_6/compressed</code></th><td><code>sensor_msgs/CompressedImage</code></td><td>Rear</td></tr><tr><th scope="row"><code>/imu/data</code></th><td><code>sensor_msgs/Imu</code></td><td>Xsens MTi-30 IMU</td></tr><tr><th scope="row"><code>/lidar_points</code></th><td><code>sensor_msgs/PointCloud2</code></td><td>Hesai XT32 · front</td></tr><tr><th scope="row"><code>/velodyne_points</code></th><td><code>sensor_msgs/PointCloud2</code></td><td>Velodyne HDL-32E · roof</td></tr><tr><th scope="row"><code>/nlink_linktrack_nodeframe3</code></th><td><code>nlink_parser/LinktrackNodeframe3</code></td><td>Nooploop P-B UWB measurements</td></tr><tr><th scope="row"><code>/ublox_driver/ephem</code></th><td><code>gnss_comm/GnssEphemMsg</code></td><td>Broadcast ephemerides</td></tr><tr><th scope="row"><code>/ublox_driver/glo_ephem</code></th><td><code>gnss_comm/GnssGloEphemMsg</code></td><td>GLONASS ephemerides</td></tr><tr><th scope="row"><code>/ublox_driver/iono_params</code></th><td><code>gnss_comm/StampedFloat64Array</code></td><td>Ionospheric parameters</td></tr><tr><th scope="row"><code>/ublox_driver/range_meas</code></th><td><code>gnss_comm/GnssMeasMsg</code></td><td>Raw GNSS observations</td></tr><tr><th scope="row"><code>/ublox_driver/receiver_lla</code></th><td><code>sensor_msgs/NavSatFix</code></td><td>Receiver latitude, longitude and altitude</td></tr><tr><th scope="row"><code>/ublox_driver/receiver_pvt</code></th><td><code>gnss_comm/GnssPVTSolnMsg</code></td><td>Receiver position, velocity and time</td></tr></tbody></table></div><p>Ground-truth text files use the TUM pose format: <code>timestamp tx ty tz qx qy qz qw</code>.</p></details>
+<details class="recording-format"><summary>ROS Topics &amp; Ground-Truth Format</summary><div class="table-wrap"><table><thead><tr><th scope="col">Topic</th><th scope="col">Message Type</th><th scope="col">Sensor / Output</th></tr></thead><tbody><tr><th scope="row"><code>/Target_Radar_1</code></th><td><code>sensor_msgs/PointCloud2</code></td><td>GPAL-Ares-R7861 4D radar point clouds</td></tr><tr><th scope="row"><code>/Target_Radar_1_extreme</code></th><td><code>sensor_msgs/PointCloud2</code></td><td>GPAL-Ares-R7861 extreme-mode point clouds</td></tr><tr><th scope="row"><code>/camera/image_color/compressed</code></th><td><code>sensor_msgs/CompressedImage</code></td><td>Sky-pointing camera</td></tr><tr><th scope="row"><code>/hikcamera/image_0/compressed</code></th><td><code>sensor_msgs/CompressedImage</code></td><td>Right-back</td></tr><tr><th scope="row"><code>/hikcamera/image_1/compressed</code></th><td><code>sensor_msgs/CompressedImage</code></td><td>Front-right</td></tr><tr><th scope="row"><code>/hikcamera/image_2/compressed</code></th><td><code>sensor_msgs/CompressedImage</code></td><td>Front-left</td></tr><tr><th scope="row"><code>/hikcamera/image_3/compressed</code></th><td><code>sensor_msgs/CompressedImage</code></td><td>Left-front</td></tr><tr><th scope="row"><code>/hikcamera/image_4/compressed</code></th><td><code>sensor_msgs/CompressedImage</code></td><td>Right-front</td></tr><tr><th scope="row"><code>/hikcamera/image_5/compressed</code></th><td><code>sensor_msgs/CompressedImage</code></td><td>Left-back</td></tr><tr><th scope="row"><code>/hikcamera/image_6/compressed</code></th><td><code>sensor_msgs/CompressedImage</code></td><td>Rear</td></tr><tr><th scope="row"><code>/imu/data</code></th><td><code>sensor_msgs/Imu</code></td><td>Xsens MTi-30 IMU</td></tr><tr><th scope="row"><code>/lidar_points</code></th><td><code>sensor_msgs/PointCloud2</code></td><td>Hesai XT32 · front</td></tr><tr><th scope="row"><code>/velodyne_points</code></th><td><code>sensor_msgs/PointCloud2</code></td><td>Velodyne HDL-32E · roof</td></tr><tr><th scope="row"><code>/nlink_linktrack_nodeframe3</code></th><td><code>nlink_parser/LinktrackNodeframe3</code></td><td>Nooploop P-B UWB measurements</td></tr><tr><th scope="row"><code>/ublox_driver/ephem</code></th><td><code>gnss_comm/GnssEphemMsg</code></td><td>Broadcast ephemerides</td></tr><tr><th scope="row"><code>/ublox_driver/glo_ephem</code></th><td><code>gnss_comm/GnssGloEphemMsg</code></td><td>GLONASS ephemerides</td></tr><tr><th scope="row"><code>/ublox_driver/iono_params</code></th><td><code>gnss_comm/StampedFloat64Array</code></td><td>Ionospheric parameters</td></tr><tr><th scope="row"><code>/ublox_driver/range_meas</code></th><td><code>gnss_comm/GnssMeasMsg</code></td><td>Raw GNSS observations</td></tr><tr><th scope="row"><code>/ublox_driver/receiver_lla</code></th><td><code>sensor_msgs/NavSatFix</code></td><td>Receiver latitude, longitude and altitude</td></tr><tr><th scope="row"><code>/ublox_driver/receiver_pvt</code></th><td><code>gnss_comm/GnssPVTSolnMsg</code></td><td>Receiver position, velocity and time</td></tr></tbody></table></div><p>Ground-truth text files use the TUM pose format: <code>timestamp tx ty tz qx qy qz qw</code>.</p></details>
     </div></section>
     <section aria-labelledby="citation-title" class="section section-surface" id="citation">
 <div class="container">
@@ -149,7 +205,7 @@
     </div>
     <div class="container footer-bottom"><div>© 2026 TAS Lab, The Hong Kong Polytechnic University.</div><span>UrbanV2X · Hong Kong</span></div>
   </footer>
-  <script src="../assets/js/site.js?v=20261111-theme" defer></script>
+  <script src="../assets/js/site.js?v=20261201-theme" defer></script>
   <script src="../assets/js/download.js?v=20261111-multimodal" defer></script>
 </body>
 </html>

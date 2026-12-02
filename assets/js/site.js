@@ -12,10 +12,10 @@
     document.documentElement.style.colorScheme = theme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0b1822' : '#ffffff');
     document.querySelectorAll('[data-theme-toggle]').forEach(button => {
-      button.setAttribute('aria-pressed', String(dark));
-      button.setAttribute('aria-label', dark ? 'Switch to day mode' : 'Switch to night mode');
+      const label = dark ? 'Night' : 'Day';
       button.title = dark ? 'Switch to day mode' : 'Switch to night mode';
-      button.querySelector('[data-theme-label]').textContent = dark ? 'Day' : 'Night';
+      button.setAttribute('aria-label', label + ' mode. ' + button.title);
+      button.querySelector('[data-theme-label]').textContent = label;
     });
   };
   const defaultTheme = () => systemTheme.matches ? 'dark' : 'light';

@@ -53,7 +53,7 @@
     "frames": "Timeline indices 225–299; time-compressed; GT position, NAV-SAT ephemeris and reception, matching UWB",
     "red_rule": "ephAvail=1; elevation>=10; cno=0; qualityInd<=1; NLOS candidate, not confirmed blockage",
     "notes": "Combined GT, satellite observations and UWB lines. Nodes 1, 3 and 4 use original spreadsheet coordinates selected by recorded-range consistency; missing readings remain gaps. See assets/data/uwb-anchor-mapping.json.",
-    "size_bytes": 224997
+    "size_bytes": 247508
   },
   {
     "asset": "surround-loop.mp4",
@@ -73,7 +73,7 @@
     "script": "scripts/capture_positioning_card.py",
     "frame": 281,
     "utc": 1786608365,
-    "notes": "GT trajectory through epoch 281; UWB connections to spreadsheet anchors only when recorded ranges exist; satellite rays from receiver azimuth/elevation. Same renderer as the interactive scene. No embedded text; OSM attribution in HTML."
+    "notes": "GT trajectory through epoch 281; UWB connections to spreadsheet anchors only when recorded ranges exist; satellite rays from receiver azimuth/elevation. Same renderer as the interactive scene. Default north-up view and north arrow from the interactive renderer. OSM attribution in HTML."
   },
   {
     "asset": "site-hkstp.webp",
@@ -131,12 +131,29 @@
       "assets/previews/positioning-loop.mp4"
     ],
     "dataset_sequence": "hkstp_s_02",
-    "notes": "Simultaneous visual montage of seven cameras, three onboard LiDARs, and recorded GNSS/GT/UWB from the 13 August 2026 Honda collection. Input clips cover different time windows and are retimed independently; this is not a timestamp-aligned sensor comparison. No embedded labels. The three panels share a 0.6 s wraparound crossfade. OSM attribution is in the Download footer.",
-    "size_bytes": 680232
+    "notes": "Simultaneous visual montage of seven cameras, three onboard LiDARs, and recorded GNSS/GT/UWB from the HKSTP small loop. Input clips cover different time windows and are retimed independently; this is not a timestamp-aligned sensor comparison. The north-up positioning inset uses the same corrected ENU projection as the interactive scene. OSM attribution is in the Download footer.",
+    "size_bytes": 485766
   },
   {
     "asset": "huggingface-multimodal.jpg",
     "source": "assets/previews/huggingface-multimodal.mp4",
     "notes": "First frame of the combined preview."
+  },
+  {
+    "asset": "east-kowloon-multimodal.mp4",
+    "derivatives": [
+      "east-kowloon-multimodal.jpg",
+      "east-kowloon-multimodal.gif"
+    ],
+    "sources": [
+      "Surround camera JPEGs from the East Kowloon small-loop bag",
+      "HDL-32E + XT32 oblique fusion from the reviewed sensor_calibration video",
+      "Original receiver NAV-SAT and RAWX messages, GNSS/INS reference trajectory and East Kowloon OSM geometry"
+    ],
+    "script": "scripts/render_east_kowloon_preview.py",
+    "notes": "All three panels follow the same eight seconds. The fusion panel uses frames 380–459 of the reviewed film. The positioning panel uses the homepage renderer and its satellite selection rules with East Kowloon observations, reference poses, buildings and roads.",
+    "map_attribution": "© OpenStreetMap contributors, ODbL, https://www.openstreetmap.org/copyright",
+    "size_bytes": 793153,
+    "dataset_sequence": "ek_s"
   }
 ]
