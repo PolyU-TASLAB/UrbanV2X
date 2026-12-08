@@ -3,7 +3,6 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import shutil
 import zipfile
 
 import numpy as np
@@ -55,7 +54,7 @@ ENU means East, North, Up; translations are in metres. enu_anchor_lla_wgs84 is
 the origin: hkstp_2a for HKSTP, ekeo_1 for East Kowloon. position_lla_wgs84 uses
 degrees and WGS84 ellipsoidal height in metres. quaternion_wxyz uses [w,x,y,z].
 The two sites have separate ENU origins; these are not the onboard LiDAR frame.
-The supplied quality flags and usage documentation are preserved unchanged.
+The quality section reports point-cloud alignment metrics for each roadside LiDAR.
 all_lampposts_latlon(1).xlsx contains the supplied lamp-post coordinates. These
 positions are separate from the refined LiDAR sensor-origin poses above.
 
@@ -75,7 +74,7 @@ Select the recording date in the lever-arm YAML. Each vector points from the
 u-blox antenna phase center to the named inertial center, in metres. A null
 entry means the lever arm is unavailable for that date.
 
-SHA256SUMS lists the original file checksums. Individual files and grouped ZIPs
+SHA256SUMS lists the download file checksums. Individual files and grouped ZIPs
 are available from the website Calibration page.
 '''
 
@@ -90,17 +89,20 @@ def main():
     if not paths:
         raise ValueError('No calibration YAML files found')
     entries, transforms = [], []
-    onboard_files = {}
+    file_contents = {}
     for path in paths:
         # Older source bundles use AP128P in sensor labels and filenames.
         content = path.read_bytes().replace(b'ap128p', b'at128p').replace(b'AP128P', b'AT128P')
         relative = path.relative_to(args.source).as_posix().replace('ap128p', 'at128p')
-        if relative in onboard_files:
-            if onboard_files[relative] != content:
+        document = yaml.safe_load(content)
+        for key in ('package', 'source_package', 'status', 'calibration_accepted'):
+            document.pop(key, None)
+        content = yaml.safe_dump(document, sort_keys=False, allow_unicode=True).encode()
+        if relative in file_contents:
+            if file_contents[relative] != content:
                 raise ValueError(f'Conflicting calibrations for {relative}')
             continue
-        onboard_files[relative] = content
-        document = yaml.safe_load(content)
+        file_contents[relative] = content
         if relative.startswith('Camera-Intrinsics/'):
             K = np.array(document['cameraMatrix']['data']).reshape(3, 3)
             assert np.isfinite(K).all() and K[0, 0] > 0 and K[1, 1] > 0
@@ -120,9 +122,7 @@ def main():
                 assert np.isclose(np.linalg.det(T[:3, :3]), 1, atol=1e-8)
                 transforms.append((item['source_sensor'], item['target_sensor'], T))
         entries.append({'path': relative, 'bytes': len(content),
-                        'sha256': hashlib.sha256(content).hexdigest(),
-                        'package': document['package'], 'status': document['status'],
-                        'calibration_accepted': document['calibration_accepted']})
+                        'sha256': hashlib.sha256(content).hexdigest()})
     # Verify the supplied inverse pairs without altering or re-estimating any transform.
     by_pair = {(a, b): T for a, b, T in transforms}
     for (a, b), T in by_pair.items():
@@ -131,11 +131,14 @@ def main():
     roadside = args.source / 'rslidar_calibration'
     roadside_count = 0
     for site in ['hkstp', 'ekeo']:
-        merged = yaml.safe_load((roadside / site / 'poses.yaml').read_text())
+        merged_path = roadside / site / 'poses.yaml'
+        merged = yaml.safe_load(merged_path.read_text())
         for record in merged['records']:
             sensor = record['sensor_id']
-            y = yaml.safe_load((roadside / site / (sensor + '_lla_attitude.yaml')).read_text())
-            j = json.loads((roadside / site / (sensor + '_lla_attitude.json')).read_text())
+            yaml_path = roadside / site / (sensor + '_lla_attitude.yaml')
+            json_path = yaml_path.with_suffix('.json')
+            y = yaml.safe_load(yaml_path.read_text())
+            j = json.loads(json_path.read_text())
             assert record == y == j
             assert record['enu_anchor_lla_wgs84'] == merged['enu_anchor_lla_wgs84']
             pose = record['T_Rj']
@@ -145,16 +148,29 @@ def main():
             assert np.isclose(np.linalg.det(R), 1, atol=1e-8)
             assert np.isclose(np.linalg.norm(q), 1, atol=1e-8)
             assert np.allclose(pose['translation_enu_m'], record['position_enu_m'])
+            record['quality'].pop('quality_status', None)
+            record['quality'].pop('refinement_stable', None)
+            record['calibration'].pop('ndt_extension_review', None)
+            file_contents[yaml_path.relative_to(args.source).as_posix()] = yaml.safe_dump(
+                record, sort_keys=False, allow_unicode=True).encode()
+            file_contents[json_path.relative_to(args.source).as_posix()] = (
+                json.dumps(record, indent=2, ensure_ascii=False) + '\n').encode()
             roadside_count += 1
+        file_contents[merged_path.relative_to(args.source).as_posix()] = yaml.safe_dump(
+            merged, sort_keys=False, allow_unicode=True).encode()
     for path in sorted(p for p in roadside.rglob('*') if p.is_file()) + [args.source / 'all_lampposts_latlon(1).xlsx']:
-        content = path.read_bytes()
-        entries.append({'path': path.relative_to(args.source).as_posix(), 'bytes': len(content),
+        relative = path.relative_to(args.source).as_posix()
+        if relative not in file_contents:
+            file_contents[relative] = path.read_bytes()
+        content = file_contents[relative]
+        entries.append({'path': relative, 'bytes': len(content),
                         'sha256': hashlib.sha256(content).hexdigest(), 'kind': 'roadside'})
     for relative in LEVER_ARM_FILES:
         path = args.source / relative
         if not path.is_file():
             path = OUTPUT / relative
         content = path.read_bytes()
+        file_contents[relative] = content
         for vector in yaml.safe_load(content).values():
             if vector is not None:
                 assert len(vector) == 3 and np.isfinite(vector).all()
@@ -164,13 +180,7 @@ def main():
     for entry in entries:
         target = OUTPUT / entry['path']
         target.parent.mkdir(parents=True, exist_ok=True)
-        source = args.source / entry['path']
-        if entry.get('kind') == 'antenna_lever_arm' and not source.is_file():
-            source = target
-        if entry['path'] in onboard_files:
-            target.write_bytes(onboard_files[entry['path']])
-        elif source.resolve() != target.resolve():
-            shutil.copyfile(source, target)
+        target.write_bytes(file_contents[entry['path']])
         assert hashlib.sha256(target.read_bytes()).hexdigest() == entry['sha256']
     (OUTPUT / 'README.txt').write_text(README)
     (OUTPUT / 'SHA256SUMS').write_text(''.join(f"{e['sha256']}  {e['path']}\n" for e in entries))

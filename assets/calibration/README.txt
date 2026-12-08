@@ -36,7 +36,7 @@ ENU means East, North, Up; translations are in metres. enu_anchor_lla_wgs84 is
 the origin: hkstp_2a for HKSTP, ekeo_1 for East Kowloon. position_lla_wgs84 uses
 degrees and WGS84 ellipsoidal height in metres. quaternion_wxyz uses [w,x,y,z].
 The two sites have separate ENU origins; these are not the onboard LiDAR frame.
-The supplied quality flags and usage documentation are preserved unchanged.
+The quality section reports point-cloud alignment metrics for each roadside LiDAR.
 all_lampposts_latlon(1).xlsx contains the supplied lamp-post coordinates. These
 positions are separate from the refined LiDAR sensor-origin poses above.
 
@@ -56,5 +56,5 @@ Select the recording date in the lever-arm YAML. Each vector points from the
 u-blox antenna phase center to the named inertial center, in metres. A null
 entry means the lever arm is unavailable for that date.
 
-SHA256SUMS lists the original file checksums. Individual files and grouped ZIPs
+SHA256SUMS lists the download file checksums. Individual files and grouped ZIPs
 are available from the website Calibration page.

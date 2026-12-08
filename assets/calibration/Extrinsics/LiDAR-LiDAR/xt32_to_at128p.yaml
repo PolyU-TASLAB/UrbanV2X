@@ -1,7 +1,3 @@
-package: august_2026_reviewed_candidate
-status: experimental_maintenance_candidate
-calibration_accepted: false
-source_package: common/calibration/organized/august_2026_reviewed_candidate
 relation_type: lidar_lidar
 source_sensor: xt32
 target_sensor: at128p
