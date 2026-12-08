@@ -4,6 +4,7 @@
 .calibration-frame img{width:100%;height:auto;border:1px solid var(--line)}
 .frame-guide{max-width:1000px;margin:24px auto 0}
 .frame-guide h2{font-size:25px;margin-bottom:16px}
+.frame-guide h3{font-size:19px;margin:24px 0 10px}
 .frame-guide p{font-size:14px;color:var(--ink-soft);margin-bottom:16px;overflow-wrap:anywhere}
 .frame-equation{display:block;padding:15px 18px;margin:16px 0;background:var(--surface);border-left:3px solid var(--cyan);font-size:14px;overflow-wrap:anywhere}
 .parameter-table table{table-layout:fixed}

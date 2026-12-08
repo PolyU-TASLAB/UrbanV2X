@@ -1,14 +1,13 @@
 UrbanV2X calibration parameters
 
-These YAML files are copied unchanged from the supplied Camera-Intrinsics and
-Extrinsics directories. Package: august_2026_reviewed_candidate.
-Source status: experimental_maintenance_candidate; calibration_accepted: false.
-The original status and all numerical values are preserved.
+This package contains camera intrinsics, onboard extrinsics, roadside poses and
+date-specific GNSS antenna lever arms. Select parameters for the relevant
+sensor pair and recording date, then follow the frame conventions below.
 
 FRAMES
 hdl32: Velodyne HDL-32E, /velodyne_points; onboard reference frame.
 xt32: Hesai XT32, /lidar_points.
-ap128p: source-file identifier for the Hesai AT128P, /lidar_points2.
+at128p: Hesai AT128P, /lidar_points2.
 imu: Xsens MTi-30, /imu/data (not the SPAN-CPT7 reference IMU).
 cam0 ... cam6: /hikcamera/image_0/compressed ... /hikcamera/image_6/compressed.
 Camera axes: x image-right, y image-down, z along the optical axis.
@@ -51,6 +50,11 @@ Dataset-specific values are retained under time_offset_to_imu_s_by_dataset
 and timeshift_cam_imu_by_dataset. Units: seconds.
 Convention: t_IMU = t_sensor + offset_to_imu_s; apply each offset only once.
 Use the matching aug07 or aug13 entry. These keys do not alter spatial frame direction.
+
+GNSS ANTENNA LEVER ARMS
+Select the recording date in the lever-arm YAML. Each vector points from the
+u-blox antenna phase center to the named inertial center, in metres. A null
+entry means the lever arm is unavailable for that date.
 
 SHA256SUMS lists the original file checksums. Individual files and grouped ZIPs
 are available from the website Calibration page.

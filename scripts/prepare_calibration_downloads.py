@@ -1,4 +1,4 @@
-"""Copy the supplied calibration YAMLs unchanged and build small download archives."""
+"""Build calibration downloads using the published sensor identifiers."""
 import argparse
 import hashlib
 import json
@@ -13,17 +13,20 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'assets/calibration'
 GROUPS = ['Camera-Intrinsics', 'Extrinsics/LiDAR-Camera', 'Extrinsics/LiDAR-LiDAR',
           'Extrinsics/LiDAR-IMU', 'Extrinsics/Camera-IMU', 'Extrinsics/Camera-Camera']
+LEVER_ARM_FILES = [
+    'Extrinsics/Ublox-SPAN/ublox_to_span_lever_arm.yaml',
+    'Extrinsics/Ublox-Xsens/ublox_to_xsens_lever_arm.yaml',
+]
 README = '''UrbanV2X calibration parameters
 
-These YAML files are copied unchanged from the supplied Camera-Intrinsics and
-Extrinsics directories. Package: august_2026_reviewed_candidate.
-Source status: experimental_maintenance_candidate; calibration_accepted: false.
-The original status and all numerical values are preserved.
+This package contains camera intrinsics, onboard extrinsics, roadside poses and
+date-specific GNSS antenna lever arms. Select parameters for the relevant
+sensor pair and recording date, then follow the frame conventions below.
 
 FRAMES
 hdl32: Velodyne HDL-32E, /velodyne_points; onboard reference frame.
 xt32: Hesai XT32, /lidar_points.
-ap128p: source-file identifier for the Hesai AT128P, /lidar_points2.
+at128p: Hesai AT128P, /lidar_points2.
 imu: Xsens MTi-30, /imu/data (not the SPAN-CPT7 reference IMU).
 cam0 ... cam6: /hikcamera/image_0/compressed ... /hikcamera/image_6/compressed.
 Camera axes: x image-right, y image-down, z along the optical axis.
@@ -67,6 +70,11 @@ and timeshift_cam_imu_by_dataset. Units: seconds.
 Convention: t_IMU = t_sensor + offset_to_imu_s; apply each offset only once.
 Use the matching aug07 or aug13 entry. These keys do not alter spatial frame direction.
 
+GNSS ANTENNA LEVER ARMS
+Select the recording date in the lever-arm YAML. Each vector points from the
+u-blox antenna phase center to the named inertial center, in metres. A null
+entry means the lever arm is unavailable for that date.
+
 SHA256SUMS lists the original file checksums. Individual files and grouped ZIPs
 are available from the website Calibration page.
 '''
@@ -77,14 +85,22 @@ def main():
     parser.add_argument('--source', type=Path, default=Path('/media/quintinumi/data/bag/UrbanV2Xplus'))
     args = parser.parse_args()
     paths = sorted(p for folder in ['Camera-Intrinsics', 'Extrinsics']
-                   for p in (args.source / folder).rglob('*.yaml'))
+                   for p in (args.source / folder).rglob('*.yaml')
+                   if p.relative_to(args.source).as_posix() not in LEVER_ARM_FILES)
     if not paths:
         raise ValueError('No calibration YAML files found')
     entries, transforms = [], []
+    onboard_files = {}
     for path in paths:
-        content = path.read_bytes()
+        # Older source bundles use AP128P in sensor labels and filenames.
+        content = path.read_bytes().replace(b'ap128p', b'at128p').replace(b'AP128P', b'AT128P')
+        relative = path.relative_to(args.source).as_posix().replace('ap128p', 'at128p')
+        if relative in onboard_files:
+            if onboard_files[relative] != content:
+                raise ValueError(f'Conflicting calibrations for {relative}')
+            continue
+        onboard_files[relative] = content
         document = yaml.safe_load(content)
-        relative = path.relative_to(args.source).as_posix()
         if relative.startswith('Camera-Intrinsics/'):
             K = np.array(document['cameraMatrix']['data']).reshape(3, 3)
             assert np.isfinite(K).all() and K[0, 0] > 0 and K[1, 1] > 0
@@ -134,17 +150,34 @@ def main():
         content = path.read_bytes()
         entries.append({'path': path.relative_to(args.source).as_posix(), 'bytes': len(content),
                         'sha256': hashlib.sha256(content).hexdigest(), 'kind': 'roadside'})
+    for relative in LEVER_ARM_FILES:
+        path = args.source / relative
+        if not path.is_file():
+            path = OUTPUT / relative
+        content = path.read_bytes()
+        for vector in yaml.safe_load(content).values():
+            if vector is not None:
+                assert len(vector) == 3 and np.isfinite(vector).all()
+        entries.append({'path': relative, 'bytes': len(content),
+                        'sha256': hashlib.sha256(content).hexdigest(), 'kind': 'antenna_lever_arm'})
     OUTPUT.mkdir(parents=True, exist_ok=True)
     for entry in entries:
         target = OUTPUT / entry['path']
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(args.source / entry['path'], target)
+        source = args.source / entry['path']
+        if entry.get('kind') == 'antenna_lever_arm' and not source.is_file():
+            source = target
+        if entry['path'] in onboard_files:
+            target.write_bytes(onboard_files[entry['path']])
+        elif source.resolve() != target.resolve():
+            shutil.copyfile(source, target)
         assert hashlib.sha256(target.read_bytes()).hexdigest() == entry['sha256']
     (OUTPUT / 'README.txt').write_text(README)
     (OUTPUT / 'SHA256SUMS').write_text(''.join(f"{e['sha256']}  {e['path']}\n" for e in entries))
     archive_sets = {'UrbanV2X-calibration.zip': entries,
                     'Camera-Intrinsics.zip': [e for e in entries if e['path'].startswith('Camera-Intrinsics/')],
                     'Extrinsics.zip': [e for e in entries if not e['path'].startswith('Camera-Intrinsics/')]}
+    archive_sets['GNSS-IMU.zip'] = [e for e in entries if e.get('kind') == 'antenna_lever_arm']
     archive_sets['Roadside.zip'] = [e for e in entries if e.get('kind') == 'roadside']
     for site in ['hkstp', 'ekeo']:
         archive_sets[f'Roadside-{site}.zip'] = [e for e in entries if e['path'].startswith(f'rslidar_calibration/{site}/')]

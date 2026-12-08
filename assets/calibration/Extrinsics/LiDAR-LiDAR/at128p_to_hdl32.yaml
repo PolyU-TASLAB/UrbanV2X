@@ -3,9 +3,9 @@ status: experimental_maintenance_candidate
 calibration_accepted: false
 source_package: common/calibration/organized/august_2026_reviewed_candidate
 relation_type: lidar_lidar
-source_sensor: ap128p
+source_sensor: at128p
 target_sensor: hdl32
-maps: ap128p -> hdl32
+maps: at128p -> hdl32
 matrix:
 - - 0.024852795722447217
   - -0.9996889207781547

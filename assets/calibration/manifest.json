@@ -121,57 +121,57 @@
       "calibration_accepted": false
     },
     {
-      "path": "Extrinsics/LiDAR-Camera/ap128p_to_cam0.yaml",
+      "path": "Extrinsics/LiDAR-Camera/at128p_to_cam0.yaml",
       "bytes": 727,
-      "sha256": "ab728bae76d27450079cb6a5048df87f16596f6f0d6c52433f4e27aaf4507296",
+      "sha256": "7edb603d48016e62733af981f239cdbc63eb96db535b32a59439c309f9a05794",
       "package": "august_2026_reviewed_candidate",
       "status": "experimental_maintenance_candidate",
       "calibration_accepted": false
     },
     {
-      "path": "Extrinsics/LiDAR-Camera/ap128p_to_cam1.yaml",
+      "path": "Extrinsics/LiDAR-Camera/at128p_to_cam1.yaml",
       "bytes": 735,
-      "sha256": "9e46ddcddd8754c1f6828cb8e629d8b1f5d2818fff273e7cfb0bb714effa6bee",
+      "sha256": "0bc2b7696c6ceea7fb00fcb0b563c08b75d61504fbd55147f3c377d21054da7f",
       "package": "august_2026_reviewed_candidate",
       "status": "experimental_maintenance_candidate",
       "calibration_accepted": false
     },
     {
-      "path": "Extrinsics/LiDAR-Camera/ap128p_to_cam2.yaml",
+      "path": "Extrinsics/LiDAR-Camera/at128p_to_cam2.yaml",
       "bytes": 733,
-      "sha256": "6952da86fb5659dd8b1879b95fcb1a76cf7fe5b9f78d76b4c6706347ecc4f45c",
+      "sha256": "6f49ac4f5227fd1bf0c91ee708069912a84b8e8a4421638f686b5fbcca9be7ee",
       "package": "august_2026_reviewed_candidate",
       "status": "experimental_maintenance_candidate",
       "calibration_accepted": false
     },
     {
-      "path": "Extrinsics/LiDAR-Camera/ap128p_to_cam3.yaml",
+      "path": "Extrinsics/LiDAR-Camera/at128p_to_cam3.yaml",
       "bytes": 727,
-      "sha256": "7ef645c7dcfc63f0448f4c33f60001ed0216e92ceb544b3dc960adddedab1346",
+      "sha256": "9e65d00e322cf626e4dc16a62306ba7cfd87acceb37b2708a0cc45ca21ba0aa8",
       "package": "august_2026_reviewed_candidate",
       "status": "experimental_maintenance_candidate",
       "calibration_accepted": false
     },
     {
-      "path": "Extrinsics/LiDAR-Camera/ap128p_to_cam4.yaml",
+      "path": "Extrinsics/LiDAR-Camera/at128p_to_cam4.yaml",
       "bytes": 721,
-      "sha256": "41ea4125446add2410048cdb694d26bd0a87b2e8c9f535d5432fcee22710e300",
+      "sha256": "302c81c80b74638554d053e1e76d851f54b1b83f62d22017dc0b7c7a476632bd",
       "package": "august_2026_reviewed_candidate",
       "status": "experimental_maintenance_candidate",
       "calibration_accepted": false
     },
     {
-      "path": "Extrinsics/LiDAR-Camera/ap128p_to_cam5.yaml",
+      "path": "Extrinsics/LiDAR-Camera/at128p_to_cam5.yaml",
       "bytes": 724,
-      "sha256": "67984e21114659018dce35761172ada5eadb5d70343c7d4d88c5db87aac73d8b",
+      "sha256": "23d6677e517244dde32563a78804b5d8d95ffc86db83ab7645f5870ca1ee7e86",
       "package": "august_2026_reviewed_candidate",
       "status": "experimental_maintenance_candidate",
       "calibration_accepted": false
     },
     {
-      "path": "Extrinsics/LiDAR-Camera/ap128p_to_cam6.yaml",
+      "path": "Extrinsics/LiDAR-Camera/at128p_to_cam6.yaml",
       "bytes": 737,
-      "sha256": "3c4c6bfd6499ce545f169fca11f099d86607dff05c1b17fe962a19b4c8aa39cf",
+      "sha256": "1470110353af48988c0f977e3519ae3ee1ffb14a804e4312b2fa39df53a5cf81",
       "package": "august_2026_reviewed_candidate",
       "status": "experimental_maintenance_candidate",
       "calibration_accepted": false
@@ -289,9 +289,9 @@
       "calibration_accepted": false
     },
     {
-      "path": "Extrinsics/LiDAR-IMU/ap128p_to_imu.yaml",
+      "path": "Extrinsics/LiDAR-IMU/at128p_to_imu.yaml",
       "bytes": 706,
-      "sha256": "057caf80687f0e8a394f74b4437599e1e8aa0c8b7e1c45b88d137b1bd31624cd",
+      "sha256": "cc8f52846d0baba69deebd2bef75a1998da6d3d41794fe5db139ef701494fb6b",
       "package": "august_2026_reviewed_candidate",
       "status": "experimental_maintenance_candidate",
       "calibration_accepted": false
@@ -313,25 +313,25 @@
       "calibration_accepted": false
     },
     {
-      "path": "Extrinsics/LiDAR-LiDAR/ap128p_to_hdl32.yaml",
+      "path": "Extrinsics/LiDAR-LiDAR/at128p_to_hdl32.yaml",
       "bytes": 637,
-      "sha256": "735f894bb6a6d536fbf014fcafa6a89758107475106def3513873f3a818872d4",
+      "sha256": "7d74375e6df42c1802adb31552362bc8bfa527e1127cd28290236e528c9864cb",
       "package": "august_2026_reviewed_candidate",
       "status": "experimental_maintenance_candidate",
       "calibration_accepted": false
     },
     {
-      "path": "Extrinsics/LiDAR-LiDAR/ap128p_to_xt32.yaml",
+      "path": "Extrinsics/LiDAR-LiDAR/at128p_to_xt32.yaml",
       "bytes": 633,
-      "sha256": "84cf322c67dabda54cc11e56addc923c0b00f650ea8a6ccc518b73f31832df59",
+      "sha256": "1b951b69f375210d396029da1c5797b1a0fe0e6a69857a34a1810bb73ef8dbf2",
       "package": "august_2026_reviewed_candidate",
       "status": "experimental_maintenance_candidate",
       "calibration_accepted": false
     },
     {
-      "path": "Extrinsics/LiDAR-LiDAR/hdl32_to_ap128p.yaml",
+      "path": "Extrinsics/LiDAR-LiDAR/hdl32_to_at128p.yaml",
       "bytes": 633,
-      "sha256": "07a2bf2ad47972fb1a26e44b38e82c7a36bbd4ba6e64af0f3119792cc6990667",
+      "sha256": "87b5ed09fe7fff5497319249603307c6a10d14882d81f7464a03266071a7ab94",
       "package": "august_2026_reviewed_candidate",
       "status": "experimental_maintenance_candidate",
       "calibration_accepted": false
@@ -345,9 +345,9 @@
       "calibration_accepted": false
     },
     {
-      "path": "Extrinsics/LiDAR-LiDAR/xt32_to_ap128p.yaml",
+      "path": "Extrinsics/LiDAR-LiDAR/xt32_to_at128p.yaml",
       "bytes": 634,
-      "sha256": "0674eaf2a8eacc5e65c13c0980fef7a04d8b321118f1b8f42fda5b2315b3951b",
+      "sha256": "21e1b675cc7ba57f3387ebb4c1751bdc325258bc68c53c19d54815a122b894a2",
       "package": "august_2026_reviewed_candidate",
       "status": "experimental_maintenance_candidate",
       "calibration_accepted": false
@@ -509,67 +509,84 @@
       "bytes": 9482,
       "sha256": "08451a7af0e2adaf3ac4ccfbd67503b94a5d570e960850d36fef5f1d08fbad13",
       "kind": "roadside"
+    },
+    {
+      "path": "Extrinsics/Ublox-SPAN/ublox_to_span_lever_arm.yaml",
+      "bytes": 261,
+      "sha256": "2134f7eb995ab25352d89d5b3ee31bf8a666a755acc9159915bf3615fcbb3976",
+      "kind": "antenna_lever_arm"
+    },
+    {
+      "path": "Extrinsics/Ublox-Xsens/ublox_to_xsens_lever_arm.yaml",
+      "bytes": 255,
+      "sha256": "0b748fa4a553c22ac1223cd8f1d9adde7645513544bd177a27d7bcc95fc32dd4",
+      "kind": "antenna_lever_arm"
     }
   ],
   "archives": [
     {
       "name": "UrbanV2X-calibration.zip",
-      "files": 70,
-      "bytes": 75057
+      "files": 72,
+      "bytes": 76017
     },
     {
       "name": "Camera-Intrinsics.zip",
       "files": 7,
-      "bytes": 5983
+      "bytes": 6027
     },
     {
       "name": "Extrinsics.zip",
-      "files": 63,
-      "bytes": 71012
+      "files": 65,
+      "bytes": 71973
+    },
+    {
+      "name": "GNSS-IMU.zip",
+      "files": 2,
+      "bytes": 2912
     },
     {
       "name": "Roadside.zip",
       "files": 25,
-      "bytes": 41830
+      "bytes": 41874
     },
     {
       "name": "Roadside-hkstp.zip",
       "files": 7,
-      "bytes": 10109
+      "bytes": 10153
     },
     {
       "name": "Roadside-ekeo.zip",
       "files": 15,
-      "bytes": 21520
+      "bytes": 21564
     },
     {
       "name": "LiDAR-Camera.zip",
       "files": 21,
-      "bytes": 16392
+      "bytes": 16429
     },
     {
       "name": "LiDAR-LiDAR.zip",
       "files": 6,
-      "bytes": 5564
+      "bytes": 5605
     },
     {
       "name": "LiDAR-IMU.zip",
       "files": 3,
-      "bytes": 3925
+      "bytes": 3971
     },
     {
       "name": "Camera-IMU.zip",
       "files": 7,
-      "bytes": 7506
+      "bytes": 7550
     },
     {
       "name": "Camera-Camera.zip",
       "files": 1,
-      "bytes": 5511
+      "bytes": 5555
     }
   ],
   "transform_count": 58,
   "roadside_poses": 8,
-  "raw_bytes": 120496,
+  "raw_bytes": 121012,
   "source_values_unchanged": true
 }
