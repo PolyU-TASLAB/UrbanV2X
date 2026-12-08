@@ -4,6 +4,7 @@
 .calibration-frame img{width:100%;height:auto;border:1px solid var(--line)}
 .frame-guide{max-width:1000px;margin:24px auto 0}
 .frame-guide h2{font-size:25px;margin-bottom:16px}
+.frame-guide h3{font-size:19px;margin:24px 0 10px}
 .frame-guide p{font-size:14px;color:var(--ink-soft);margin-bottom:16px;overflow-wrap:anywhere}
 .frame-equation{display:block;padding:15px 18px;margin:16px 0;background:var(--surface);border-left:3px solid var(--cyan);font-size:14px;overflow-wrap:anywhere}
 .parameter-table table{table-layout:fixed}
@@ -13,8 +14,6 @@
 .calibration-downloads h3{font-size:24px;margin:40px 0 18px}
 .parameter-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .parameter-actions .button{font-size:13px;padding:12px 18px}
-.parameter-status{font-size:12px;color:var(--ink-soft);margin:18px 0 0}
-.parameter-status code{overflow-wrap:anywhere}
 .parameter-table th:first-child{width:26%}
 .parameter-table th:last-child{width:27%}
 .parameter-table th span{display:block;margin-top:5px;font-size:12px;color:var(--ink-soft);font-weight:400}

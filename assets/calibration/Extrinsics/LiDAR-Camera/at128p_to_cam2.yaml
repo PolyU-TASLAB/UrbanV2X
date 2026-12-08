@@ -1,10 +1,6 @@
-package: august_2026_reviewed_candidate
-status: experimental_maintenance_candidate
-calibration_accepted: false
-source_package: common/calibration/organized/august_2026_reviewed_candidate
-source_sensor: ap128p
+source_sensor: at128p
 target_sensor: cam2
-maps: ap128p -> cam2
+maps: at128p -> cam2
 Rotation:
 - 0.007221328243248679
 - -0.9999698937809637
@@ -21,7 +17,7 @@ Translation:
 - -0.028160116205630747
 legacy_name: T_C_L[Y]
 source_topic: /lidar_points2
-source_model: Hesai AP128P
+source_model: Hesai AT128P
 target_topic: /hikcamera/image_2/compressed
 time_offset_to_imu_s_by_dataset:
   aug13: 0.008649644761021716

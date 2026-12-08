@@ -1,0 +1,4 @@
+# u-blox antenna phase center → SPAN-CPT7 inertial center (vehicle RFU), metres
+"2025-07-08": [0.273, -0.723, 0.057]  # hkstp_s_01, hkstp_l_01
+"2026-08-07": [-0.309, -0.723, 0.045]  # ek_s, ek_l
+"2026-08-13": [-0.301, -0.718, 0.024]  # hkstp_s_02, hkstp_l_02

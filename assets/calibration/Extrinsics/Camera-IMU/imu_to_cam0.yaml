@@ -1,7 +1,3 @@
-package: august_2026_reviewed_candidate
-status: experimental_maintenance_candidate
-calibration_accepted: false
-source_package: common/calibration/organized/august_2026_reviewed_candidate
 source_sensor: imu
 target_sensor: cam0
 maps: imu -> cam0

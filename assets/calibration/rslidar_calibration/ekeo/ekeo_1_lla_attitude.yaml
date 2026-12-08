@@ -63,12 +63,9 @@ quality:
   median_nn_m: 0.23017881596218304
   fraction_nn_under_0p3m: 0.7050881423864679
   xy_shift_m: 0.9410240675802214
-  refinement_stable: false
-  quality_status: needs_review
 calibration:
   coarse_method: FFT fusion
   snapshots: 8
   rolling_scan_frames: 3
   ndt_refinement_cycles: 120
   parameter_overrides: {}
-  ndt_extension_review: null

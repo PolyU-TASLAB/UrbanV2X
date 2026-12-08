@@ -94,19 +94,17 @@ The Calibration page opens with the sensor-frame figure, coordinate-frame explan
 and transform equation, followed by parameter downloads. The Frame / Sensor / Topic
 table is omitted; its accompanying text is retained. File conventions are also in
 the downloadable README. `scripts/prepare_calibration_downloads.py`
-copies the supplied 7 intrinsic and 38 extrinsic YAMLs byte-for-byte into
+packages the 7 camera intrinsic, 38 spatial transform and 2 GNSS lever-arm YAMLs in
 `assets/calibration/`, and generates grouped ZIPs, a format guide and SHA-256
-checksums. It also copies all 24 roadside parameter/documentation files and the
-lamppost coordinate workbook without modification. The complete ZIP contains
-70 source files (45 onboard YAMLs, 24 roadside files, one XLSX), plus format
-documentation and checksums, and is about 73 KiB. The eight roadside poses map
+checksums. It also packages the 24 roadside parameter and documentation files and the
+lamppost coordinate workbook. The complete ZIP contains
+72 source files (47 onboard YAMLs, 24 roadside files, one XLSX), plus format
+documentation and checksums. The eight roadside poses map
 sensor frames to separate HKSTP/East Kowloon public ENU origins using `T_Rj`;
 quaternions are `[w, x, y, z]`. The spreadsheet positions are lamppost positions,
 not replacements for the supplied sensor extrinsics.
-The source package is `august_2026_reviewed_candidate` and retains
-`calibration_accepted: false`; no parameter values or acceptance fields are edited.
-The `Camera-IMU` directory maps IMU to camera, and the original `ap128p` file
-identifier is retained for AT128P. Structural rotation and inverse checks validate
+The `Camera-IMU` directory maps IMU to camera, and the Hesai AT128P frame
+uses the identifier `at128p`. Structural rotation and inverse checks validate
 file handling, not calibration accuracy. These parameter files are committed with the website and served through GitHub Pages.
 
 Download opens at the Hugging Face dataset homepage and documents the verified

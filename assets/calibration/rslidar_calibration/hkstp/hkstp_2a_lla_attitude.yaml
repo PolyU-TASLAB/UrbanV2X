@@ -63,8 +63,6 @@ quality:
   median_nn_m: 0.21518037911901888
   fraction_nn_under_0p3m: 0.8104832947497785
   xy_shift_m: 2.195489653928137
-  refinement_stable: false
-  quality_status: needs_review
 calibration:
   coarse_method: BEV direct
   snapshots: 8
@@ -77,4 +75,3 @@ calibration:
     bev_p2pl_rerank: true
     bev_height_crop: true
     ndt_max_iter: 30
-  ndt_extension_review: null

@@ -1,0 +1,4 @@
+# u-blox antenna phase center → Xsens MTi-30 origin (Xsens frame), metres
+"2025-07-08": [0.294, -0.717, 0.189]  # hkstp_s_01, hkstp_l_01
+"2026-08-07": [-0.286, -0.728, 0.177]  # ek_s, ek_l
+"2026-08-13": [-0.276, -0.722, 0.156]  # hkstp_s_02, hkstp_l_02

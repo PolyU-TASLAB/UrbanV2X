@@ -69,15 +69,12 @@ records:
     median_nn_m: 0.23017881596218304
     fraction_nn_under_0p3m: 0.7050881423864679
     xy_shift_m: 0.9410240675802214
-    refinement_stable: false
-    quality_status: needs_review
   calibration:
     coarse_method: FFT fusion
     snapshots: 8
     rolling_scan_frames: 3
     ndt_refinement_cycles: 120
     parameter_overrides: {}
-    ndt_extension_review: null
 - schema: roadside_lidar_pose_v1
   sensor_id: ekeo_2
   site: EastKowloon
@@ -143,15 +140,12 @@ records:
     median_nn_m: 0.2228391067882834
     fraction_nn_under_0p3m: 0.7547483500428234
     xy_shift_m: 0.821480332681428
-    refinement_stable: false
-    quality_status: needs_review
   calibration:
     coarse_method: FFT fusion
     snapshots: 8
     rolling_scan_frames: 3
     ndt_refinement_cycles: 120
     parameter_overrides: {}
-    ndt_extension_review: null
 - schema: roadside_lidar_pose_v1
   sensor_id: ekeo_3
   site: EastKowloon
@@ -217,15 +211,12 @@ records:
     median_nn_m: 0.2250953662291051
     fraction_nn_under_0p3m: 0.7284664943165498
     xy_shift_m: 0.2442462211704652
-    refinement_stable: false
-    quality_status: needs_review
   calibration:
     coarse_method: FFT fusion
     snapshots: 10
     rolling_scan_frames: 3
     ndt_refinement_cycles: 120
     parameter_overrides: {}
-    ndt_extension_review: null
 - schema: roadside_lidar_pose_v1
   sensor_id: ekeo_4
   site: EastKowloon
@@ -291,15 +282,12 @@ records:
     median_nn_m: 0.21039721949552329
     fraction_nn_under_0p3m: 0.8033920914721295
     xy_shift_m: 0.5658199645410015
-    refinement_stable: false
-    quality_status: needs_review
   calibration:
     coarse_method: FFT fusion
     snapshots: 8
     rolling_scan_frames: 3
     ndt_refinement_cycles: 120
     parameter_overrides: {}
-    ndt_extension_review: null
 - schema: roadside_lidar_pose_v1
   sensor_id: ekeo_5
   site: EastKowloon
@@ -365,15 +353,12 @@ records:
     median_nn_m: 0.22880365715845674
     fraction_nn_under_0p3m: 0.7390565730376301
     xy_shift_m: 0.93849769775625
-    refinement_stable: false
-    quality_status: needs_review
   calibration:
     coarse_method: FFT fusion
     snapshots: 10
     rolling_scan_frames: 3
     ndt_refinement_cycles: 120
     parameter_overrides: {}
-    ndt_extension_review: null
 - schema: roadside_lidar_pose_v1
   sensor_id: ekeo_6
   site: EastKowloon
@@ -439,8 +424,6 @@ records:
     median_nn_m: 0.19193747641136616
     fraction_nn_under_0p3m: 0.8771682500766166
     xy_shift_m: 1.6997919102489705
-    refinement_stable: false
-    quality_status: needs_review
   calibration:
     coarse_method: BEV coarse
     snapshots: 8
@@ -452,4 +435,3 @@ records:
       bev_max_shift: 6.0
       bev_p2pl_rerank: true
       bev_height_crop: true
-    ndt_extension_review: null
